@@ -26,7 +26,7 @@ namespace Shannon_Fano_CIM
             {
                 string ext = fileExtension.StartsWith('.') ? fileExtension.Substring(1) : fileExtension;
                 saveDialog.Filter = $"{ext.ToUpper()} files (*.{ext})|*.{ext}|All files (*.*)|*.*";
-                saveDialog.DefaultExt = ext; 
+                saveDialog.DefaultExt = ext;
                 saveDialog.AddExtension = true;
                 saveDialog.FileName = Path.GetFileName(filePathIn);
             }
@@ -35,6 +35,9 @@ namespace Shannon_Fano_CIM
                 return;
             }
             string filePathOut = saveDialog.FileName;
+
+            var stats = new EncodePlus(filePathIn, filePathOut);
+            stats.MakeModel();
 
             using (var reader = new BitReader(filePathIn))
             using (var writer = new BitWriter(filePathOut))
@@ -53,5 +56,8 @@ namespace Shannon_Fano_CIM
                 catch (EndOfStreamException) {}
             }
         }
+
+
+
     }
 }
