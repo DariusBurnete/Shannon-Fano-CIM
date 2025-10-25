@@ -29,23 +29,35 @@
         private void InitializeComponent()
         {
             FilePathButtonWrite = new Button();
+            DecompressButton = new Button();
             SuspendLayout();
             // 
             // FilePathButtonWrite
             // 
             FilePathButtonWrite.Location = new Point(22, 23);
             FilePathButtonWrite.Name = "FilePathButtonWrite";
-            FilePathButtonWrite.Size = new Size(95, 39);
+            FilePathButtonWrite.Size = new Size(104, 39);
             FilePathButtonWrite.TabIndex = 1;
-            FilePathButtonWrite.Text = "Incarca Fisier";
+            FilePathButtonWrite.Text = "Compreseaza Fisier";
             FilePathButtonWrite.UseVisualStyleBackColor = true;
             FilePathButtonWrite.Click += FilePathButtonWrite_Click;
+            // 
+            // DecompressButton
+            // 
+            DecompressButton.Location = new Point(22, 85);
+            DecompressButton.Name = "DecompressButton";
+            DecompressButton.Size = new Size(104, 39);
+            DecompressButton.TabIndex = 2;
+            DecompressButton.Text = "Decompreseaza Fisier";
+            DecompressButton.UseVisualStyleBackColor = true;
+            DecompressButton.Click += DecompressButton_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(DecompressButton);
             Controls.Add(FilePathButtonWrite);
             Name = "Form1";
             Text = "Form1";
@@ -55,5 +67,6 @@
         #endregion
 
         private Button FilePathButtonWrite;
+        private Button DecompressButton;
     }
 }

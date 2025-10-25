@@ -39,7 +39,7 @@ namespace Shannon_Fano_CIM
             }
         }
 
-        private void AssignCodes((byte Byte, int Count)[] codes, int start, int end, string b)
+        public void AssignCodes((byte Byte, int Count)[] codes, int start, int end, string b)
         {
             int length = end - start;
             if(length <= 0) return;
